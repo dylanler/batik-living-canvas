@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#091430" />
+    <title>CANTING: Living Batik World</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas
+      id="world"
+      aria-label="Living Batik World, a playable 3D painting of the Terengganu coast"
+    ></canvas>
+    <main id="hud">
+      <header>
+        <div class="identity">
+          <img src="/mark.svg" alt="" />
+          <div>
+            <h1>CANTING</h1>
+            <div>Living Batik World</div>
+          </div>
+        </div>
+        <nav>
+          <button id="sound" title="Turn sound on" aria-label="Turn sound on" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 9h3l5-4v14l-5-4H4Z" />
+              <path class="off" d="m16 10 5 5m-5 0 5-5" />
+              <path class="on" d="M16 8q3 4 0 8m3-11q6 7 0 14" />
+            </svg>
+          </button>
+          <button id="help" title="Controls" aria-label="Controls">
+            <svg viewBox="0 0 24 24">
+              <path d="M8.2 8a3.8 3.8 0 1 1 6.3 2.9c-1.3 1.05-2.5 1.48-2.5 3.6" />
+              <circle cx="12" cy="19" r=".6" />
+            </svg>
+          </button>
+          <button id="full" title="Enter fullscreen" aria-label="Enter fullscreen">
+            <svg viewBox="0 0 24 24">
+              <path class="off" d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" />
+              <path class="on" d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <footer>
+        <div id="palettes" role="group" aria-label="Dye palettes">
+          <button aria-pressed="true" title="1 · Senja Terengganu"><i></i>Senja Terengganu</button>
+          <button aria-pressed="false" title="2 · Bunga Raya"><i></i>Bunga Raya</button>
+          <button aria-pressed="false" title="3 · Nyonya Peranakan"><i></i>Nyonya Peranakan</button>
+          <button aria-pressed="false" title="4 · Malam Kelantan"><i></i>Malam Kelantan</button>
+        </div>
+        <div id="hints">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+          <span
+            ><svg viewBox="0 0 18 22">
+              <rect x="3" y="1" width="12" height="20" rx="6" />
+              <path d="M9 5v4" />
+            </svg>
+            Right drag to look</span
+          >
+          <span><kbd>Space</kbd> Jump</span>
+          <span><kbd>Space ×3</kbd> Fly</span>
+          <span
+            ><svg viewBox="0 0 22 22">
+              <path d="m8 13 9-11q1-1 3 1t1 3L10 15M9 13C2 11 5 19 1 20c8 1 11-2 8-7Z" />
+            </svg>
+            Drag to paint</span
+          >
+          <button id="hide" title="Pure art"><kbd>H</kbd> Hide UI</button>
+        </div>
+      </footer>
+      <div id="touch">
+        <div id="stick"><b></b></div>
+        <button id="jump" aria-label="Jump or ascend">↑</button><button id="fly">Fly</button>
+      </div>
+    </main>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <img src="/mark.svg" width="38" alt="" />
+      <h2>Spirit controls</h2>
+      <dl class="desktop">
+        <dt>W A S D</dt>
+        <dd>Move</dd>
+        <dt>Mouse / right drag</dt>
+        <dd>Look around</dd>
+        <dt>Space</dt>
+        <dd>Jump, hold to glide</dd>
+        <dt>Space ×3</dt>
+        <dd>Fly or land</dd>
+        <dt>Space / Shift</dt>
+        <dd>Ascend / descend</dd>
+        <dt>Left drag</dt>
+        <dd>Paint molten wax</dd>
+        <dt>1 – 4</dt>
+        <dd>Change dyes</dd>
+        <dt>H</dt>
+        <dd>Toggle pure art</dd>
+        <dt>R</dt>
+        <dd>Return to the path</dd>
+      </dl>
+      <dl class="mobile">
+        <dt>Joystick</dt>
+        <dd>Move</dd>
+        <dt>Drag</dt>
+        <dd>Paint molten wax</dd>
+        <dt>Two fingers</dt>
+        <dd>Look around</dd>
+        <dt>↑</dt>
+        <dd>Jump or ascend</dd>
+        <dt>Fly / Land</dt>
+        <dd>Toggle flight</dd>
+        <dt>Double tap</dt>
+        <dd>Restore hidden UI</dd>
+      </dl>
+      <button id="pure">Pure art · Hide UI</button>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
