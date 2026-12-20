@@ -67,6 +67,7 @@ const water = `
   c+=vec3(0.47,.32,.07)*smoothstep(.57,.8,reflection);
   c+=vec3(.62,.6,.37)*vein(curl,.07)*marks.r;
   c+=vec3(.51,.65,.68)*smoothstep(.6,.87,marks.g);
+  c+=vec3(.96,.72,.32)*vein(strip,.038)*(0.24+0.36*uMoonPulse)*smoothstep(45.,6.,depth);
   c=mix(c,vec3(.98,.66,.39),smoothstep(82.,262.,depth));
 `
 export function landscape(scene: T.Scene) {
@@ -92,6 +93,8 @@ export function landscape(scene: T.Scene) {
   `,
     ),
   )
+  sea.updateMatrix()
+  sea.matrixAutoUpdate = false
   scene.add(sea)
   mountains(scene)
 }

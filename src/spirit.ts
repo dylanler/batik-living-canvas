@@ -200,16 +200,18 @@ export class Spirit {
       boot.add(leg, robe('', '', 0.22))
     }
   }
-  animate(t: number, dt: number, speed: number, lift: number) {
+  animate(t: number, dt: number, speed: number, lift: number, bank = 0) {
     this.stride += dt * (speed * 7.2)
     const step = sin(this.stride) * speed
-    this.dress.position.y = 0.038 * sin(t * 1.7) + 0.031 * Math.abs(step)
-    this.dress.rotation.x = -speed * 0.082 - lift * 0.099
+    const breath = 0.018 * sin(t * 2.15)
+    this.dress.position.y = 0.038 * sin(t * 1.7) + 0.031 * Math.abs(step) + breath
+    this.dress.rotation.x = -speed * 0.085 - lift * 0.115
+    this.dress.rotation.z = lerp(this.dress.rotation.z, -bank * (0.14 + lift * 0.16), 1 - Math.exp(-dt * 8))
     for (let i = 0; i < 2; i++) {
       const side = 2 * i - 1
       this.legs[i].rotation.x = side * step * 0.23 - lift * 0.13
       this.arms[i].rotation.x = 0.052 * sin(t * 2.4 + i) - side * step * 0.31
-      this.arms[i].rotation.z = side * (lift * 0.33 + 0.057 * sin(t * 1.58 + i))
+      this.arms[i].rotation.z = side * (lift * 0.34 + 0.057 * sin(t * 1.58 + i) + breath * 1.2)
     }
   }
 }
